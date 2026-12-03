@@ -46,9 +46,8 @@ public class ProductController {
     // =========================
     @GetMapping("/admin/products")
     public String adminProducts(HttpSession session, Model model) {
-        if (session.getAttribute("admin") == null) {
-            return "redirect:/admin/login";
-        }
+        // Spring Security enforces ROLE_ADMIN — manual session check removed
+        // if (session.getAttribute("admin") == null) { return "redirect:/admin/login"; }
         model.addAttribute("products", productRepository.findAll());
         return "admin-products";
     }
@@ -58,9 +57,8 @@ public class ProductController {
     // =========================
     @GetMapping("/admin/products/add")
     public String addProductPage(HttpSession session, Model model) {
-        if (session.getAttribute("admin") == null) {
-            return "redirect:/admin/login";
-        }
+        // Spring Security enforces ROLE_ADMIN — manual session check removed
+        // if (session.getAttribute("admin") == null) { return "redirect:/admin/login"; }
         model.addAttribute("product", new Product());
         return "admin-product-form";
     }
@@ -70,9 +68,8 @@ public class ProductController {
     // =========================
     @PostMapping("/admin/products/save")
     public String saveProduct(HttpSession session, @ModelAttribute Product product) {
-        if (session.getAttribute("admin") == null) {
-            return "redirect:/admin/login";
-        }
+        // Spring Security enforces ROLE_ADMIN — manual session check removed
+        // if (session.getAttribute("admin") == null) { return "redirect:/admin/login"; }
         productRepository.save(product);
         return "redirect:/admin/products";
     }
@@ -82,9 +79,8 @@ public class ProductController {
     // =========================
     @GetMapping("/admin/products/edit/{id}")
     public String editProductPage(HttpSession session, @PathVariable Long id, Model model) {
-        if (session.getAttribute("admin") == null) {
-            return "redirect:/admin/login";
-        }
+        // Spring Security enforces ROLE_ADMIN — manual session check removed
+        // if (session.getAttribute("admin") == null) { return "redirect:/admin/login"; }
 
         Product product = productRepository.findById(id).orElse(null);
         if (product == null) {
@@ -100,9 +96,8 @@ public class ProductController {
     // =========================
     @GetMapping("/admin/products/delete/{id}")
     public String deleteProduct(HttpSession session, @PathVariable Long id) {
-        if (session.getAttribute("admin") == null) {
-            return "redirect:/admin/login";
-        }
+        // Spring Security enforces ROLE_ADMIN — manual session check removed
+        // if (session.getAttribute("admin") == null) { return "redirect:/admin/login"; }
         productRepository.deleteById(id);
         return "redirect:/admin/products";
     }

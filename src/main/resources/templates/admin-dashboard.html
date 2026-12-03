@@ -18,7 +18,9 @@
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="fw-bold">Admin Dashboard</h2>
-    <a href="/admin/logout" class="btn btn-outline-danger fw-bold">Logout</a>
+    <form th:action="@{/admin/logout}" method="post" class="d-inline">
+      <button type="submit" class="btn btn-outline-danger fw-bold">Logout</button>
+    </form>
   </div>
 
   <div class="row g-4">

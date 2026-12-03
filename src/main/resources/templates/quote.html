@@ -31,7 +31,7 @@
 
           <h4 class="fw-bold mb-3">Quote Details</h4>
 
-          <form method="post" th:object="${quote}">
+          <form method="post" th:action="@{/quote}" th:object="${quote}">
 
             <div class="row">
               <div class="col-md-6 mb-3">

@@ -21,7 +21,9 @@
 
   <div class="mb-3">
     <a href="/admin/products" class="btn btn-outline-dark btn-sm fw-bold">Back</a>
-    <a href="/admin/logout" class="btn btn-outline-danger btn-sm fw-bold">Logout</a>
+    <form th:action="@{/admin/logout}" method="post" class="d-inline">
+      <button type="submit" class="btn btn-outline-danger btn-sm fw-bold">Logout</button>
+    </form>
   </div>
 
   <div class="card shadow-sm">
