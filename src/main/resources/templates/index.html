@@ -1,82 +1,286 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Vevra Factory</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vevra Water Bottles</title>
+<meta name="description" content="Vevra — Vibrant Eco Vision for Responsible Alternatives. Plastic-free glass and biodegradable water bottles in bulk, custom branded, delivered across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Poppins:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/vevra-home.css}" href="/vevra-home.css">
 </head>
-
 <body>
 
-<div th:replace="~{fragments :: navbar}"></div>
-<div th:replace="~{fragments :: floatingButtons}"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="dg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#8dbb4c"/><stop offset=".45" stop-color="#4f9450"/><stop offset=".8" stop-color="#2f6a86"/><stop offset="1" stop-color="#2c4f94"/></linearGradient>
+  <linearGradient id="gls" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".2" stop-color="#e8f2f3" stop-opacity=".25"/><stop offset=".75" stop-color="#e8f2f3" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+  <linearGradient id="capg" x1="0" x2="1"><stop offset="0" stop-color="#c4b597"/><stop offset=".45" stop-color="#e2d7bf"/><stop offset="1" stop-color="#b9aa8b"/></linearGradient>
+  <linearGradient id="bodyg" x1="0" x2="1"><stop offset="0" stop-color="#dcd9d1"/><stop offset=".35" stop-color="#fbfaf6"/><stop offset=".7" stop-color="#efece5"/><stop offset="1" stop-color="#cfcbc2"/></linearGradient>
+  <linearGradient id="wtr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bfe6ee" stop-opacity=".7"/><stop offset="1" stop-color="#5aa7c4" stop-opacity=".75"/></linearGradient>
+  <linearGradient id="strm" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-200" y2="250"><stop offset="0" stop-color="#cdebf2" stop-opacity="0"/><stop offset=".3" stop-color="#b6e1ec" stop-opacity=".9"/><stop offset="1" stop-color="#7cc0d8"/></linearGradient>
+  <filter id="tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .48  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
 
-<div class="container mt-5 watermark-page">
+  <!-- Vevra drop-leaf mark -->
+  <symbol id="drop" viewBox="0 0 100 124"><image href="/vevra-logo.png" width="100" height="124" preserveAspectRatio="xMidYMid meet"/></symbol>
+  <!-- glass bottle, sand cap -->
+  <symbol id="gb" viewBox="0 0 120 300">
+   <path d="M48 34h24v34c0 18 26 26 26 56v146c0 12-9 20-20 20H42c-11 0-20-8-20-20V124c0-30 26-38 26-56z" fill="url(#gls)" stroke="#fff" stroke-width="2"/>
+   <path d="M48 34h24v34c0 18 26 26 26 56v146c0 12-9 20-20 20H42c-11 0-20-8-20-20V124c0-30 26-38 26-56z" fill="none" stroke="#9fb9c4" stroke-opacity=".5" stroke-width="1"/>
+   <path d="M33 132v130" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+   <path d="M88 140v90" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+   <rect x="45" y="6" width="30" height="30" rx="6" fill="url(#capg)"/>
+  </symbol>
+  <!-- Vevra bottle (off-white body, sand cap) -->
+  <symbol id="vb" viewBox="0 0 120 300">
+   <rect x="20" y="58" width="80" height="238" rx="20" fill="url(#bodyg)" filter="url(#tex)"/>
+   <rect x="24" y="52" width="72" height="8" rx="2" fill="#c7cbd0"/>
+   <path d="M22 6h76c4 0 6 2 6 6v34c0 4-2 6-6 6H22c-4 0-6-2-6-6V12c0-4 2-6 6-6z" fill="url(#capg)" filter="url(#tex)"/>
+   <g style="opacity:var(--lo,1)">
+    <use href="#drop" x="44" y="128" width="32" height="40"/>
+    <text x="60" y="186" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="13" fill="#2c4a76">Vevra</text>
+   </g>
+  </symbol>
+ </defs>
+</svg>
 
-    <!-- HERO -->
-    <div class="card shadow-lg p-5 text-center">
-        <h1 class="fw-bold display-5">Vevra Water Bottles 💧</h1>
+<nav aria-label="Main">
+ <a class="home" href="#hero" aria-label="Vevra home"><span class="logo sm"><svg viewBox="0 0 100 124"><use href="#drop"/></svg><span class="wm">Vevra</span></span></a>
+ <ul>
+  <li><a href="#purity">Purity</a></li>
+  <li><a href="#features">Why Vevra</a></li>
+  <li><a th:href="@{/products}" href="/products">Products</a></li>
+  <li><a href="#process">Process</a></li>
+  <li><a th:href="@{/contact}" href="/contact">Contact</a></li>
+ </ul>
+ <a class="btn b1" th:href="@{/quote}" href="/quote">Get quote</a>
+</nav>
 
-        <p class="lead text-muted mt-3">
-            Premium bottles • Bulk supply • Corporate branding • Fast delivery
-        </p>
+<header id="hero">
+ <div class="pin" id="hpin">
+  <div class="light" aria-hidden="true"></div>
+  <canvas id="wcv" aria-hidden="true"></canvas>
 
-        <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
-            <a href="/products" class="btn btn-primary btn-lg fw-bold px-4">Explore Products</a>
-            <a href="/quote" class="btn btn-dark btn-lg fw-bold px-4">Get Quote</a>
-            <a href="/contact" class="btn btn-outline-secondary btn-lg fw-bold px-4">Contact</a>
-        </div>
+  <div class="l3wrap" id="l3wrap">
+   <div class="l3in"><div class="l3" id="l3"></div></div>
+   <div class="word" id="word" role="img" aria-label="Vevra"></div>
+   <p class="tag">Vibrant Eco Vision for Responsible Alternatives</p>
+  </div>
+
+  <div class="scene" id="scene">
+   <div class="scene-in">
+    <div class="hl">
+     <p class="kick">Pure water · Natural minerals · Plastic-free</p>
+     <h1>Vevra Water <em>Bottles</em></h1>
+     <p>Premium quality bottles in bulk — custom branded with your corporate logo and delivered fast.</p>
+     <div class="ctas">
+      <a class="btn b1" th:href="@{/products}" href="/products">Explore products</a>
+      <a class="btn b2" th:href="@{/quote}" href="/quote">Get quote</a>
+      <a class="btn b2" th:href="@{/contact}" href="/contact">Contact</a>
+     </div>
     </div>
-
-    <!-- FEATURES -->
-    <div class="row g-4 mt-5">
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100 text-center p-4">
-                <h4 class="fw-bold">✅ Quality Assured</h4>
-                <p class="text-muted mb-0">
-                    Food-grade bottles with strict hygiene & quality testing.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100 text-center p-4">
-                <h4 class="fw-bold">🚚 Fast Dispatch</h4>
-                <p class="text-muted mb-0">
-                    Quick delivery support for bulk orders across India.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100 text-center p-4">
-                <h4 class="fw-bold">🏷️ Custom Branding</h4>
-                <p class="text-muted mb-0">
-                    We support label printing and corporate logo branding.
-                </p>
-            </div>
-        </div>
-
+    <div class="hbwrap">
+     <svg class="bottle" id="hb" viewBox="0 -200 120 500" role="img" aria-label="Water pouring into a Vevra glass bottle as natural minerals rise">
+      <defs><clipPath id="clip"><path d="M48 34h24v34c0 18 26 26 26 56v146c0 12-9 20-20 20H42c-11 0-20-8-20-20V124c0-30 26-38 26-56z"/></clipPath></defs>
+      <!-- pouring stream -->
+      <g id="stream" opacity="0">
+       <path d="M60 -200V250" stroke="url(#strm)" stroke-width="10" stroke-linecap="round"/>
+       <path class="flow" d="M58 -190V250" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="18 42"/>
+       <path class="flow" d="M62.5 -170V250" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="8 52" style="animation-duration:.45s"/>
+      </g>
+      <g clip-path="url(#clip)">
+       <g id="water" transform="translate(0 300)">
+        <path class="wave" d="M0 6q30-10 60 0t60 0 60 0 60 0V400H0z" fill="url(#wtr)"/>
+        <g id="mins" font-family="Manrope,sans-serif" font-size="7" font-weight="700" fill="#2c4a76" text-anchor="middle"></g>
+       </g>
+       <g id="lbl" opacity="0">
+        <rect x="22" y="160" width="76" height="78" fill="#fbfaf6" opacity=".92"/>
+        <use href="#drop" x="47" y="168" width="26" height="32"/>
+        <text x="60" y="216" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="12" fill="#2c4a76">Vevra</text>
+       </g>
+      </g>
+      <use href="#gb" width="120" height="300"/>
+     </svg>
     </div>
-
-    <!-- CTA SECTION -->
-    <div class="card shadow-sm mt-5 p-5 text-center">
-        <h2 class="fw-bold">Need Bulk Supply?</h2>
-        <p class="text-muted mb-4">
-            Get instant pricing, MOQ details, and delivery timelines.
-        </p>
-
-        <a href="/quote" class="btn btn-success btn-lg fw-bold px-5">
-            Request Bulk Quote
-        </a>
+    <div class="facts">
+     <div class="fact gl" data-at=".62"><b>Minerals preserved</b><span>Water as nature made it</span></div>
+     <div class="fact gl" data-at=".7"><b>Plastic-free, always</b><span>Glass &amp; biodegradable only</span></div>
+     <div class="fact gl" data-at=".78"><b>Better life &amp; health</b><span>Pure in every sip</span></div>
     </div>
+   </div>
+  </div>
+  <div class="cue" aria-hidden="true"><i></i>Scroll</div>
+ </div>
+</header>
 
-</div>
+<main>
+<section id="purity" class="band">
+ <div class="wrap pgrid2">
+  <div>
+   <p class="kick">Our promise</p>
+   <p class="mf" id="mf">No plastic. Only <g>glass</g> and <g>biodegradable</g> bottles — so water stays pure and keeps its natural minerals, for a better life and better health.</p>
+   <div class="mlist rv"><span>Calcium</span><span>Magnesium</span><span>Potassium</span><span>Bicarbonates</span></div>
+  </div>
+  <svg class="mglass rv" viewBox="0 0 300 380" role="img" aria-label="A glass of water with natural minerals rising">
+   <defs>
+    <clipPath id="gc"><path d="M60 40h180l-18 300c-1 14-12 24-26 24h-92c-14 0-25-10-26-24z"/></clipPath>
+    <linearGradient id="gw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d4eef3"/><stop offset="1" stop-color="#6fb3cc"/></linearGradient>
+   </defs>
+   <ellipse cx="150" cy="368" rx="110" ry="10" fill="#1d3557" opacity=".07"/>
+   <g clip-path="url(#gc)">
+    <g transform="translate(0 110)"><path class="wave" d="M0 8q30-14 60 0t60 0 60 0 60 0 60 0 60 0V400H0z" fill="url(#gw)" opacity=".85"/></g>
+    <g id="mg" font-family="Manrope,sans-serif" font-weight="700" text-anchor="middle"></g>
+   </g>
+   <path d="M60 40h180l-18 300c-1 14-12 24-26 24h-92c-14 0-25-10-26-24z" fill="url(#gls)" stroke="#fff" stroke-width="3"/>
+   <path d="M84 70l12 260" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+  </svg>
+ </div>
+</section>
 
-<div th:replace="~{fragments :: footer}"></div>
+<section id="reveal" aria-label="The Vevra bottle">
+ <div class="pin" id="rpin">
+  <div class="rtitle"><p class="kick" style="justify-content:center">The bottle</p><h2>Made to be <em>held</em>, not thrown away.</h2></div>
+  <div class="ph" id="ph">
+   <img th:src="@{/vevra-bottle.jpg}" src="/vevra-bottle.jpg" alt="Vevra bottle with off-white textured body, sand cap and the Vevra drop-leaf logo, beside a green leaf on water" width="900" height="900">
+   <div class="cap gl" data-at=".55" style="left:6%;top:18%">Natural sand cap<small>Plastic-free finish</small></div>
+   <div class="cap gl" data-at=".68" style="right:6%;top:40%">Biodegradable body<small>Soft, textured, earth-friendly</small></div>
+   <div class="cap gl" data-at=".8" style="left:8%;bottom:12%">Your logo here<small>Custom corporate branding</small></div>
+  </div>
+ </div>
+</section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<section id="features" class="band">
+ <div class="wrap">
+  <p class="kick rv">Why Vevra</p>
+  <h2 class="rv" style="--d:.08s">Pure inside. Responsible outside. <em>Branded yours.</em></h2>
+  <div class="grid3">
+   <article class="card gl rv" style="--d:.1s">
+    <svg viewBox="0 0 46 46" fill="none" stroke="#5f9a45" stroke-width="1.8"><circle cx="23" cy="23" r="21"/><path d="M14 23.5l6 6 12-13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>Quality assurance</h3>
+    <p>Food-grade bottles with hygiene and quality testing on every batch.</p>
+   </article>
+   <article class="card gl rv" style="--d:.22s">
+    <svg viewBox="0 0 46 46" fill="none" stroke="#2c4a76" stroke-width="1.8" stroke-linejoin="round"><path d="M5 30h22V15h7l7 9v6h-4"/><circle cx="12" cy="32" r="3.5"/><circle cx="33" cy="32" r="3.5"/></svg>
+    <h3>Fast dispatch</h3>
+    <p>Quick delivery for bulk orders across India.</p>
+   </article>
+   <article class="card gl rv" style="--d:.34s">
+    <svg viewBox="0 0 46 46" fill="none" stroke="#5f9a45" stroke-width="1.8"><rect x="9" y="13" width="28" height="20" rx="3"/><path d="M15 21h16M15 26h9" stroke-linecap="round"/></svg>
+    <h3>Custom branding</h3>
+    <p>Label printing and corporate logo branding for your business.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="materials" class="band">
+ <div class="wrap">
+  <p class="kick rv">The materials</p>
+  <h2 class="rv" style="--d:.08s">Clear glass. <em>Earth-born</em> biodegradables.</h2>
+  <div class="duo">
+   <article class="mat glass rv" style="--d:.1s">
+    <svg class="mb" data-par=".1" viewBox="0 0 120 300" aria-hidden="true"><use href="#gb"/></svg>
+    <h3>Glass</h3>
+    <p>Pure taste with nothing added from the bottle. Reusable, recyclable, and premium for hotels, offices and gifting.</p>
+    <div class="tagl"><span>Food-grade</span><span>Reusable</span><span>Recyclable</span></div>
+   </article>
+   <article class="mat bio rv" style="--d:.22s">
+    <svg class="mb" data-par="-.1" viewBox="0 0 120 300" aria-hidden="true"><use href="#vb"/></svg>
+    <h3>Biodegradable</h3>
+    <p>Plant-based bottles that return to the earth — a responsible alternative for events and bulk supply.</p>
+    <div class="tagl"><span>Plastic-free</span><span>Earth-friendly</span><span>Brandable</span></div>
+   </article>
+  </div>
+  <p class="also rv">Also available in copper and steel.</p>
+  <div class="sizes" id="sizes"></div>
+  <p style="margin-top:40px"><a class="btn b2" th:href="@{/products}" href="/products">See the full catalogue</a></p>
+ </div>
+</section>
+
+<section id="process" aria-labelledby="ph2">
+ <div class="pin">
+  <div class="pgrid">
+   <div>
+    <p class="kick">Process</p>
+    <h2 id="ph2">From raw material <em>to your door</em></h2>
+    <ol class="steps" id="steps"><i class="bar" id="bar"></i></ol>
+    <p class="motto">Hygienic • Automated • Quality assured</p>
+   </div>
+   <svg class="line gl" viewBox="0 0 400 300" role="img" aria-label="Production line illustration that follows the current step">
+    <g class="st" data-s="0">
+     <path d="M140 50h120l-36 46h-48z" fill="#fff" stroke="#5f9a45" stroke-width="1.5"/>
+     <g fill="#8dbb5a"><circle cx="178" cy="64" r="4"/><circle cx="196" cy="58" r="4"/><circle cx="214" cy="66" r="4"/><circle cx="188" cy="76" r="4"/><circle cx="206" cy="78" r="4"/><circle cx="200" cy="100" r="3"><animate attributeName="cy" values="98;210" dur="1.3s" repeatCount="indefinite"/></circle></g>
+    </g>
+    <g class="st" data-s="1">
+     <rect x="148" y="100" width="18" height="122" rx="3" fill="#dfe6ec" stroke="#2c4a76" stroke-width="1"><animate attributeName="x" values="148;160;148" dur="1.6s" repeatCount="indefinite"/></rect>
+     <rect x="234" y="100" width="18" height="122" rx="3" fill="#dfe6ec" stroke="#2c4a76" stroke-width="1"><animate attributeName="x" values="234;222;234" dur="1.6s" repeatCount="indefinite"/></rect>
+    </g>
+    <g class="st" data-s="2">
+     <rect x="160" y="96" width="80" height="6" rx="3" fill="#2c4a76"/>
+     <rect class="beam" x="166" y="108" width="68" height="2" rx="1" fill="#5f9a45"/>
+    </g>
+    <g class="st" data-s="3">
+     <rect x="172" y="78" width="56" height="28" rx="6" fill="#2c4a76"/><path d="M200 106v12" stroke="#2c4a76" stroke-width="3"/>
+    </g>
+    <text class="st" data-s="all" id="cap" x="200" y="36" text-anchor="middle" fill="#5d6b7a" font-size="14"></text>
+    <g id="mover">
+     <g id="bt"><use href="#vb" x="178" y="126" width="44" height="96" id="btu"/></g>
+     <g id="box" opacity="0"><rect x="164" y="150" width="72" height="70" rx="3" fill="#d6c9ad"/><path d="M164 168h72M200 150v18" stroke="#b5a582" stroke-width="2"/><use href="#drop" x="192" y="178" width="16" height="20"/><text x="200" y="210" text-anchor="middle" font-size="9" fill="#2c4a76" style="font-family:Poppins,sans-serif">Vevra</text></g>
+    </g>
+    <g class="st" data-s="5">
+     <rect x="110" y="140" width="130" height="80" rx="6" fill="#fff" stroke="#dfe3e6"/>
+     <use href="#drop" x="128" y="158" width="28" height="36"/>
+     <text x="196" y="186" text-anchor="middle" fill="#2c4a76" font-size="20" style="font-family:Poppins,sans-serif;font-weight:500">Vevra</text>
+     <path d="M240 160h26l16 24v36h-42z" fill="#5f9a45"/>
+     <circle cx="144" cy="224" r="12" fill="#1d3557"/><circle cx="262" cy="224" r="12" fill="#1d3557"/>
+    </g>
+    <rect x="24" y="222" width="352" height="10" rx="5" fill="#dfe6ec"/>
+    <line class="belt" x1="32" y1="227" x2="368" y2="227" stroke="#2c4a76" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="12 12"/>
+    <text x="200" y="274" text-anchor="middle" fill="#5f9a45" font-size="13" font-weight="700" letter-spacing="3" id="stepno">STEP 1 / 6</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section id="quote" class="band">
+ <div class="wrap qbox">
+  <div>
+   <p class="kick rv">Bulk supply</p>
+   <h2 class="rv" style="--d:.08s">Ordering in bulk? <em>Let's talk.</em></h2>
+   <p class="lede rv" style="--d:.16s;margin-top:18px">Get instant pricing, MOQ details and delivery timelines for your order.</p>
+   <p class="rv" style="--d:.24s;margin-top:30px"><a class="btn b1" th:href="@{/quote}" href="/quote">Request bulk quote</a></p>
+  </div>
+  <ul class="qlist">
+   <li class="gl rv" style="--d:.1s">Instant pricing</li>
+   <li class="gl rv" style="--d:.2s">MOQ details</li>
+   <li class="gl rv" style="--d:.3s">Delivery timelines</li>
+  </ul>
+ </div>
+</section>
+
+<section id="contact" class="band">
+ <div class="wrap">
+  <p class="kick rv">Contact</p>
+  <h2 class="rv" style="--d:.08s">Talk to the factory</h2>
+  <div class="cgrid">
+   <a class="gl rv" style="--d:.05s" href="mailto:contact@vevra.in"><small>Email</small><strong>contact@vevra.in</strong></a>
+   <a class="gl rv" style="--d:.15s" href="tel:+918762679000"><small>Phone</small><strong>+91 87626 79000</strong></a>
+   <a class="gl rv" style="--d:.25s" href="https://wa.me/918762679000"><small>WhatsApp</small><strong>+91 87626 79000</strong></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <span class="logo sm"><svg viewBox="0 0 100 124" aria-hidden="true"><use href="#drop"/></svg><span class="wm">Vevra</span></span>
+ <span>© 2026 Vevra Water Bottle Factory. All Rights Reserved.</span>
+</footer>
+
+<a class="wa" href="https://wa.me/918762679000" aria-label="Chat on WhatsApp">
+ <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.6-.3z"/></svg>
+</a>
+
+<script th:src="@{/vevra-home.js}" src="/vevra-home.js"></script>
 </body>
 </html>
