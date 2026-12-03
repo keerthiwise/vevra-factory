@@ -1,0 +1,46 @@
+# Production profile — activated with --spring.profiles.active=prod (or SPRING_PROFILES_ACTIVE=prod)
+# All secrets must be supplied as environment variables. Never commit real values here.
+
+spring:
+  datasource:
+    # Defaults to H2 in-memory for local runs; override DB_URL for MySQL/Postgres in production.
+    url: ${DB_URL:jdbc:h2:mem:vevra_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      # WARNING: was 'update' in application.yml — changed to 'validate' for production safety.
+      # Run schema migrations before deploying; 'validate' will fail on any schema drift instead
+      # of silently altering the database.
+      ddl-auto: validate
+    show-sql: false
+
+  thymeleaf:
+    cache: true
+
+  h2:
+    console:
+      enabled: false
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: OFF

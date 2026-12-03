@@ -36,3 +36,17 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Secrets & local config ###
+.env
+*.env
+application-local.yml
+*.key
+*.pem
+
+### Logs ###
+*.log
+logs/
+
+### IntelliJ IDEA (full folder) ###
+.idea/

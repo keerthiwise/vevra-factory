@@ -6,10 +6,25 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    // Bootstrap CDN is added to script-src/style-src because all templates load it.
+    // Google Fonts is added to style-src and connect-src (preconnect hints).
+    // Inline styles are permitted ('unsafe-inline' in style-src) for Thymeleaf-generated Bootstrap classes.
+    private static final String CSP =
+            "default-src 'self'; " +
+            "script-src 'self' https://cdn.jsdelivr.net; " +
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; " +
+            "font-src https://fonts.gstatic.com; " +
+            "img-src 'self' data:; " +
+            "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; " +
+            "frame-ancestors 'none'; " +
+            "form-action 'self'; " +
+            "base-uri 'self'";
 
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
@@ -43,6 +58,20 @@ public class SecurityConfig {
             )
             .sessionManagement(session -> session
                 .sessionFixation(fix -> fix.migrateSession())
+            )
+            .headers(headers -> headers
+                .frameOptions(frame -> frame.deny())
+                .httpStrictTransportSecurity(hsts -> hsts
+                    .includeSubDomains(true)
+                    .maxAgeInSeconds(31_536_000)   // 1 year
+                )
+                .contentSecurityPolicy(csp -> csp.policyDirectives(CSP))
+                .referrerPolicy(referrer -> referrer
+                    .policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)
+                )
+                .permissionsPolicy(permissions -> permissions
+                    .policy("camera=(), microphone=(), geolocation=()")
+                )
             );
 
         return http.build();
