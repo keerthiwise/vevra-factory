@@ -107,13 +107,15 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 
 /* product reveal */
 #reveal{height:220vh;position:relative}
-#reveal .pin{display:grid;place-items:center;background:var(--bg)}
-.ph{position:relative;width:min(78vh,92vw);aspect-ratio:1/1;clip-path:inset(var(--ci,18%) round var(--cr,40px));overflow:hidden}
+#reveal .pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:88px 16px 24px;background:var(--bg)}
+.ph{position:relative;flex:none;width:min(58vh,92vw);aspect-ratio:1/1;clip-path:inset(var(--ci,18%) round var(--cr,40px));overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(var(--is,1.25));display:block}
 .ph .cap{position:absolute;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;color:var(--ink);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .ph .cap.on{opacity:1;transform:none}
 .ph .cap small{display:block;font-weight:500;color:var(--mute)}
-.rtitle{position:absolute;top:10vh;left:50%;transform:translateX(-50%);text-align:center;width:min(90vw,700px);opacity:var(--rt,1)}
+.rtitle{position:relative;z-index:2;text-align:center;width:min(90vw,700px)}
+.rtitle h2{font-size:clamp(32px,4.6vw,56px)}
+.rtitle .kick{margin-bottom:10px}
 @media(max-width:700px){.ph .cap{font-size:12px;padding:8px 12px}}
 
 /* features */
