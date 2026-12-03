@@ -1,8 +1,10 @@
 package org.vevra.controller;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.vevra.entity.Product;
 import org.vevra.repository.ProductRepository;
@@ -67,9 +69,15 @@ public class ProductController {
     // ADMIN: SAVE PRODUCT
     // =========================
     @PostMapping("/admin/products/save")
-    public String saveProduct(HttpSession session, @ModelAttribute Product product) {
+    public String saveProduct(HttpSession session,
+                              @Valid @ModelAttribute Product product,
+                              BindingResult result,
+                              Model model) {
         // Spring Security enforces ROLE_ADMIN — manual session check removed
         // if (session.getAttribute("admin") == null) { return "redirect:/admin/login"; }
+        if (result.hasErrors()) {
+            return "admin-product-form";
+        }
         productRepository.save(product);
         return "redirect:/admin/products";
     }

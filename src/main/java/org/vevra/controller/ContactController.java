@@ -1,7 +1,9 @@
 package org.vevra.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.vevra.entity.ContactMessage;
 import org.vevra.entity.QuoteRequest;
@@ -28,9 +30,19 @@ public class ContactController {
     }
 
     @PostMapping("/contact")
-    public String submitContact(@ModelAttribute("contact") ContactMessage contactMessage,
+    public String submitContact(@Valid @ModelAttribute("contact") ContactMessage contactMessage,
+                                BindingResult result,
+                                @RequestParam(value = "website", required = false) String honeypot,
                                 Model model) {
-
+        if (honeypot != null) {
+            // Honeypot filled — silently succeed without saving
+            model.addAttribute("success", "Thanks! We received your message.");
+            model.addAttribute("contact", new ContactMessage());
+            return "contact";
+        }
+        if (result.hasErrors()) {
+            return "contact";
+        }
         contactRepo.save(contactMessage);
         model.addAttribute("success", "Thanks! We received your message.");
         model.addAttribute("contact", new ContactMessage());
@@ -45,9 +57,19 @@ public class ContactController {
     }
 
     @PostMapping("/quote")
-    public String submitQuote(@ModelAttribute("quote") QuoteRequest quoteRequest,
+    public String submitQuote(@Valid @ModelAttribute("quote") QuoteRequest quoteRequest,
+                              BindingResult result,
+                              @RequestParam(value = "website", required = false) String honeypot,
                               Model model) {
-
+        if (honeypot != null) {
+            // Honeypot filled — silently succeed without saving
+            model.addAttribute("success", "Thanks! Your quote request is submitted.");
+            model.addAttribute("quote", new QuoteRequest());
+            return "quote";
+        }
+        if (result.hasErrors()) {
+            return "quote";
+        }
         quoteRepo.save(quoteRequest);
         model.addAttribute("success", "Thanks! Your quote request is submitted.");
         model.addAttribute("quote", new QuoteRequest());

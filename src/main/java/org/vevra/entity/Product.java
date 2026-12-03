@@ -1,6 +1,7 @@
 package org.vevra.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -11,13 +12,24 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 80)
     private String name;
-    private String category;   // PET / Steel / Glass
-    private String size;       // 500ml, 1L
+
+    @NotBlank
+    @Size(max = 80)
+    private String category;
+
+    @NotBlank
+    @Size(max = 30)
+    private String size;
+
     private Double price;
 
-    private String imageUrl;   // optional (can be empty)
+    @Size(max = 200)
+    private String imageUrl;
 
+    @Size(max = 1000)
     @Column(length = 1000)
     private String description;
 
@@ -28,7 +40,6 @@ public class Product {
         this.createdAt = LocalDateTime.now();
     }
 
-    // Getters & Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

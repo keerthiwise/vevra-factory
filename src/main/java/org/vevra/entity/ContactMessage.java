@@ -1,6 +1,7 @@
 package org.vevra.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
 @Entity
@@ -11,11 +12,21 @@ public class ContactMessage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 80)
     private String fullName;
+
+    @NotBlank
+    @Size(max = 15)
+    @Pattern(regexp = "^(\\+91)?[6-9]\\d{9}$", message = "Enter a valid 10-digit Indian mobile number (optionally with +91)")
     private String phone;
+
+    @Email
+    @Size(max = 120)
     private String email;
 
-    @Column(length = 2000)
+    @Size(max = 1000)
+    @Column(length = 1000)
     private String message;
 
     private LocalDateTime createdAt;
@@ -25,7 +36,6 @@ public class ContactMessage {
         this.createdAt = LocalDateTime.now();
     }
 
-    // Getters & Setters
     public Long getId() { return id; }
 
     public String getFullName() { return fullName; }
